@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema MskCorp</title>
+    <link rel="stylesheet" href="styles.css"> 
+    <script type="text/javascript" src="/eel.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <div class="sidebar">
+            <div class="logo">🛒 MskCorp</div>
+            <button onclick="navegar('inicio')" class="menu-btn active"><i class="fas fa-home"></i> Início</button>
+            <button onclick="navegar('vendas')" class="menu-btn"><i class="fas fa-shopping-cart"></i> Nova Venda</button>
+            <button onclick="navegar('historico')" class="menu-btn"><i class="fas fa-history"></i> Histórico</button>
+            <button onclick="navegar('produtos')" class="menu-btn"><i class="fas fa-box"></i> Produtos</button>
+        </div>
+
+        <div class="content">
+
+            <div id="tela_inicio" class="screen active-screen">
+                <div class="welcome-box">
+                    <h1>MskCorp System</h1>
+                    <p>Selecione uma opção para começar.</p>
+                    <div class="quick-actions">
+                        <button onclick="navegar('vendas')">💰 Vender</button>
+                        <button onclick="navegar('produtos')" style="background:#0056b3">📦 Cadastrar / Editar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tela_vendas" class="screen">
+                <div class="pdv-header">
+                    <div class="search-box">
+                        <input type="text" id="input_busca" placeholder="🔍 Buscar produto (F2)..." oninput="buscarProdutos()" autocomplete="off">
+                        <div id="sugestoes" class="suggestions-box"></div>
+                    </div>
+                    <button class="btn-avulso" onclick="abrirModalAvulso()">+ Avulso</button>
+                </div>
+
+                <div class="cart-area">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Qtd</th>
+                                <th>Produto</th>
+                                <th>Preço</th>
+                                <th>Subtotal</th>
+                                <th>Ação</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabela_cesta"></tbody>
+                    </table>
+                    <div id="msg_vazio" class="empty-msg">Caixa livre. Passe um produto.</div>
+                </div>
+
+                <div class="pdv-footer">
+                    <div class="total-display">
+                        <small>TOTAL A PAGAR</small>
+                        <div id="valor_total">R$ 0,00</div>
+                    </div>
+                    <button class="btn-finalizar" onclick="finalizarVenda()">✅ FINALIZAR</button>
+                </div>
+            </div>
+
+            <div id="tela_historico" class="screen">
+                <h2>📜 Histórico de Vendas</h2>
+                <div class="historico-container">
+                    <button onclick="carregarHistorico()" class="btn-refresh"><i class="fas fa-sync"></i> Atualizar</button>
+                    <table class="tabela-historico">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Data/Hora</th>
+                                <th>Resumo Itens</th>
+                                <th>Total</th>
+                                <th>Ação</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lista_historico"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="tela_produtos" class="screen">
+                <h2>📦 Gestão de Produtos</h2>
+                <div class="produtos-layout">
+                    <div class="card-cadastro">
+                        <h3>Novo Produto</h3>
+                        <div class="form-group">
+                            <label>Código</label>
+                            <input type="text" id="cad_codigo" placeholder="789..." onkeypress="return event.charCode >= 48 && event.charCode <= 57">
+                        </div>
+                        <div class="form-group">
+                            <label>Nome</label>
+                            <input type="text" id="cad_nome" placeholder="Produto...">
+                        </div>
+                        <div class="form-group">
+                            <label>Preço</label>
+                            <input type="number" id="cad_preco" step="0.01" placeholder="0.00">
+                        </div>
+                        <button onclick="salvarNovoProduto()" class="btn-save">Salvar</button>
+                    </div>
+                    <div class="card-lista">
+                        <div class="lista-header">
+                            <h3>Produtos Cadastrados</h3>
+                            <div class="search-gestion">
+                                <input type="text" id="busca_gestao" placeholder="🔍 Buscar para editar ou excluir..." oninput="filtrarProdutosGestao()">
+                            </div>
+                            <button onclick="carregarListaProdutos()" class="btn-refresh"><i class="fas fa-sync"></i></button>
+                        </div>
+                        <div class="tabela-scroll">
+                            <table class="tabela-produtos">
+                                <thead>
+                                    <tr>
+                                        <th>Cód</th>
+                                        <th>Nome</th>
+                                        <th>Preço</th>
+                                        <th>Ação</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="lista_produtos_cadastrados"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div> 
+    </div>
+
+    <div id="modalAvulso" class="modal">
+        <div class="modal-content">
+            <h3>Item Avulso</h3>
+            <input type="text" id="avulso_nome" placeholder="Descrição">
+            <input type="number" id="avulso_preco" placeholder="Preço" step="0.01">
+            <div class="modal-buttons">
+                <button onclick="adicionarAvulso()">Confirmar</button>
+                <button onclick="fecharModalAvulso()" style="background:#ccc">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modalEditar" class="modal">
+        <div class="modal-content">
+            <h3>✏️ Editar Produto</h3>
+            <label>Código (Não alterável)</label>
+            <input type="text" id="edit_codigo" disabled style="background:#eee">
+            <label>Nome do Produto</label>
+            <input type="text" id="edit_nome">
+            <label>Preço (R$)</label>
+            <input type="number" id="edit_preco" step="0.01">
+            <div class="modal-buttons">
+                <button onclick="salvarEdicaoProduto()">Salvar Alteração</button>
+                <button onclick="fecharModalEditar()" style="background:#ccc">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

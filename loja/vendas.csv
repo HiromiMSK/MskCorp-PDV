@@ -1,0 +1,15 @@
+ID_VENDA,DATA_HORA,ITENS_VENDIDOS,VALOR_TOTAL1,2025-12-08 15:00:07,1001(1);1002(2),32.50
+1,2025-12-08 15:20:04,1001(2);maquina[Avulso](1),117.00
+2,2025-12-08 15:26:31,Coca-Cola 2L(1);coral rende m fosco 18l(1),458.40
+3,08/12/2025 15:34:18,Coca-Cola 2L(1);coral rende m fosco 18l(1);penis borraha [A](1),558.30
+4,08/12/2025 15:35:59,coral rende m fosco 18l(1);651 [A](1),549.80
+5,08/12/2025 15:41:50,Coca-Cola 2L (1 x 8.50);coral rende m fosco 18l (1 x 449.90),458.40
+6,08/12/2025 15:47:41,1001|Coca-Cola 2L (1 x 8.50),8.50
+7,08/12/2025 15:50:17,1001|Coca-Cola 2L (1 x 8.50);3421342|coral rende m fosco 18l (1 x 449.90),458.40
+8,08/12/2025 15:54:40,1001|Coca-Cola 2L (1 x 8.50),8.50
+9,08/12/2025 15:58:17,1001|Coca-Cola 2L (1 x 8.50),8.50
+10,08/12/2025 15:58:26,3421342|coral rende m fosco 18l (1 x 449.90),449.90
+11,08/12/2025 16:04:54,3421342|coral rende m fosco 18l (1 x 449.90);1002|Pao Frances Kg (1 x 12.00);AVULSO|234234 [A] (8 x 22.00),637.90
+12,08/12/2025 16:14:08,1001|Coca-Cola 2L (2 x 8.50),17.00
+13,08/12/2025 16:27:32,3421342|coral rende m fosco 18l (1 x 449.90),449.90
+14,08/12/2025 17:07:03,1001|Coca-Cola 2L (1 x 8.50);3421342|coral rende m fosco 18l (1 x 449.90);1002|Pao Frances Kg (1 x 12.00);AVULSO|4234 [A] (2 x 32.00);AVULSO|666 [A] (1 x 42.00),576.40

@@ -1,0 +1,77 @@
+* { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; }
+body { background-color: #f4f6f9; height: 100vh; overflow: hidden; }
+.app-container { display: flex; height: 100vh; }
+
+/* SIDEBAR */
+.sidebar { width: 250px; background-color: #343a40; color: white; display: flex; flex-direction: column; padding: 20px; }
+.logo { font-size: 24px; font-weight: bold; margin-bottom: 40px; color: #ffc107; }
+.menu-btn { background: none; border: none; color: #adb5bd; text-align: left; padding: 15px; font-size: 16px; cursor: pointer; border-radius: 5px; margin-bottom: 5px; }
+.menu-btn:hover, .menu-btn.active { background-color: #495057; color: white; }
+.menu-btn i { margin-right: 10px; width: 20px; }
+
+/* CONTENT */
+.content { flex-grow: 1; position: relative; display: flex; flex-direction: column; }
+.screen { display: none; height: 100%; flex-direction: column; padding: 20px; animation: fadeIn 0.3s; }
+.active-screen { display: flex; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* INICIO */
+.welcome-box { text-align: center; margin-top: 100px; }
+.quick-actions button { padding: 20px 40px; font-size: 18px; margin: 10px; border: none; border-radius: 8px; cursor: pointer; background: #28a745; color: white; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: transform 0.2s; }
+.quick-actions button:hover { transform: translateY(-3px); }
+
+/* PDV */
+.pdv-header { display: flex; gap: 10px; margin-bottom: 10px; height: 60px; }
+.search-box { flex-grow: 1; position: relative; }
+.search-box input { width: 100%; height: 100%; padding: 0 20px; font-size: 20px; border: 2px solid #ced4da; border-radius: 5px; }
+.suggestions-box { position: absolute; top: 100%; left: 0; width: 100%; background: white; border: 1px solid #ddd; z-index: 100; max-height: 300px; overflow-y: auto; }
+.suggestion-item { padding: 15px; border-bottom: 1px solid #eee; cursor: pointer; display: flex; justify-content: space-between; }
+.suggestion-item:hover { background: #e9ecef; }
+.cart-area { flex-grow: 1; background: white; border-radius: 5px; overflow-y: auto; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+table { width: 100%; border-collapse: collapse; }
+th { background: #f8f9fa; padding: 15px; text-align: left; position: sticky; top: 0; border-bottom: 2px solid #ddd; }
+td { padding: 15px; border-bottom: 1px solid #eee; font-size: 16px; }
+.qty-control { display: flex; align-items: center; gap: 10px; }
+.qty-btn { width: 30px; height: 30px; border-radius: 50%; border: 1px solid #ccc; background: #fff; cursor: pointer; font-weight: bold; }
+.qty-btn:hover { background: #eee; }
+
+/* FOOTER PDV */
+.pdv-footer { height: 100px; background: #343a40; color: white; margin-top: 20px; border-radius: 5px; display: flex; justify-content: space-between; align-items: center; padding: 0 30px; }
+#valor_total { font-size: 42px; font-weight: bold; color: #28a745; }
+.btn-finalizar { padding: 15px 30px; background: #28a745; color: white; border: none; font-size: 18px; font-weight: bold; border-radius: 5px; cursor: pointer; }
+.print-option { display: flex; align-items: center; font-size: 16px; background: rgba(255,255,255,0.1); padding: 10px; border-radius: 5px; }
+
+/* HISTORICO */
+.historico-container { background: white; padding: 20px; border-radius: 8px; flex-grow: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 20px; }
+.tabela-historico { width: 100%; border-collapse: collapse; margin-top: 10px; }
+.tabela-historico th { background: #007bff; color: white; }
+.tabela-historico td { border-bottom: 1px solid #ddd; padding: 12px; }
+.btn-refresh { padding: 10px 15px; background: #17a2b8; color: white; border: none; border-radius: 4px; cursor: pointer; margin-bottom: 10px; }
+.btn-reprint { padding: 5px 10px; background: #ffc107; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; color: #333; }
+
+/* GESTÃO PRODUTOS */
+.produtos-layout { display: flex; gap: 20px; height: 100%; }
+.card-cadastro { width: 300px; background: white; padding: 20px; border-radius: 8px; height: fit-content; }
+.card-lista { flex-grow: 1; background: white; padding: 20px; border-radius: 8px; display: flex; flex-direction: column; }
+.lista-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 10px;}
+.search-gestion { flex-grow: 1; max-width: 400px; }
+.search-gestion input { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; }
+.tabela-scroll { overflow-y: auto; flex-grow: 1; }
+.tabela-produtos { width: 100%; border-collapse: collapse; }
+.tabela-produtos th { background: #6c757d; color: white; padding: 10px; text-align: left; sticky: top; }
+.tabela-produtos td { padding: 10px; border-bottom: 1px solid #eee; }
+
+/* BOTÕES DE AÇÃO NA TABELA */
+.btn-edit { background: #ffc107; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+.btn-delete { background: #dc3545; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-weight: bold; color: white; margin-left: 5px; }
+.btn-delete:hover { background: #c82333; }
+
+.form-group { margin-bottom: 15px; }
+.form-group label { display: block; margin-bottom: 5px; font-weight: bold; font-size: 14px; }
+.form-group input { width: 100%; padding: 10px; border: 1px solid #ced4da; border-radius: 4px; }
+.btn-save { width: 100%; padding: 12px; background: #007bff; color: white; border: none; font-size: 16px; border-radius: 4px; cursor: pointer; }
+
+/* MODAL */
+.modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 999; }
+.modal-content { background: white; width: 400px; margin: 15% auto; padding: 30px; border-radius: 8px; }
+.modal-content input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; }
